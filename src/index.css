@@ -1,0 +1,211 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 220 13% 18%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 13% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 13% 18%;
+
+    --primary: 224 65% 33%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 13% 18%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+
+    --accent: 25 95% 53%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 224 65% 33%;
+
+    --radius: 0.75rem;
+
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+
+    --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.06), 0 1px 2px -1px rgba(0, 0, 0, 0.06);
+    --shadow-card-hover: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.06);
+    --shadow-navbar: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 224 30% 7%;
+    --foreground: 210 20% 95%;
+
+    --card: 224 25% 10%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 224 25% 10%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 220 70% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 224 20% 15%;
+    --secondary-foreground: 210 20% 95%;
+
+    --muted: 224 20% 15%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 25 95% 53%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 224 20% 18%;
+    --input: 224 20% 18%;
+    --ring: 220 70% 55%;
+
+    --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.3);
+    --shadow-card-hover: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    --shadow-navbar: 0 1px 3px 0 rgba(0, 0, 0, 0.2);
+
+    --sidebar-background: 224 25% 10%;
+    --sidebar-foreground: 210 20% 95%;
+    --sidebar-primary: 220 70% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 224 20% 15%;
+    --sidebar-accent-foreground: 210 20% 95%;
+    --sidebar-border: 224 20% 18%;
+    --sidebar-ring: 220 70% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer components {
+  .product-card {
+    @apply bg-card rounded-xl overflow-hidden transition-all duration-300 ease-out;
+    box-shadow: var(--shadow-card);
+  }
+  .product-card:hover {
+    box-shadow: var(--shadow-card-hover);
+    @apply -translate-y-1;
+  }
+
+  .btn-accent {
+    @apply bg-accent text-accent-foreground font-semibold rounded-lg px-6 py-3 transition-all duration-200 ease-out;
+  }
+  .btn-accent:hover {
+    @apply brightness-110 scale-[1.02];
+  }
+  .btn-accent:active {
+    @apply scale-[0.98];
+  }
+
+  .btn-primary {
+    @apply bg-primary text-primary-foreground font-semibold rounded-lg px-6 py-3 transition-all duration-200 ease-out;
+  }
+  .btn-primary:hover {
+    @apply brightness-110 scale-[1.02];
+  }
+  .btn-primary:active {
+    @apply scale-[0.98];
+  }
+
+  .btn-outline {
+    @apply border-2 border-primary text-primary font-semibold rounded-lg px-6 py-3 transition-all duration-200 ease-out bg-transparent;
+  }
+  .btn-outline:hover {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  .nav-link {
+    @apply relative text-muted-foreground font-medium transition-colors duration-200;
+  }
+  .nav-link:hover, .nav-link.active {
+    @apply text-primary;
+  }
+  .nav-link.active::after {
+    content: '';
+    @apply absolute -bottom-1 left-0 w-full h-0.5 bg-accent rounded-full;
+  }
+
+  .section-heading {
+    @apply font-heading text-3xl md:text-4xl font-bold text-foreground;
+  }
+
+  .skeleton-pulse {
+    @apply bg-muted animate-pulse rounded-lg;
+  }
+
+  .glass-nav {
+    @apply backdrop-blur-md bg-background/80 border-b border-border;
+    box-shadow: var(--shadow-navbar);
+  }
+
+  .scroll-to-top {
+    @apply fixed bottom-6 right-6 z-50 bg-accent text-accent-foreground w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all duration-300;
+  }
+  .scroll-to-top:hover {
+    @apply scale-110;
+  }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: fadeUp 0.5s ease-out forwards;
+  }
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+  }
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out forwards;
+  }
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out forwards;
+  }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
